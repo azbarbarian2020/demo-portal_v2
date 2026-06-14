@@ -29,8 +29,12 @@ GRANT READ, WRITE ON STAGE __DATABASE__.__SCHEMA__.SCRIPTS_STAGE TO ROLE DEMO_PO
 -- Warehouse access
 GRANT USAGE, OPERATE ON WAREHOUSE __WAREHOUSE__ TO ROLE DEMO_PORTAL_ROLE;
 
--- ACCOUNTADMIN usage (required for auto-detecting SPCS service ports via SHOW ENDPOINTS)
-GRANT USAGE ON ROLE ACCOUNTADMIN TO ROLE DEMO_PORTAL_ROLE;
+-- For auto-detecting SPCS service ports, DEMO_PORTAL_ROLE needs MONITOR on target services.
+-- Grant per-service as you publish demos:
+--   GRANT MONITOR ON SERVICE <db>.<schema>.<service> TO ROLE DEMO_PORTAL_ROLE;
+--   GRANT USAGE ON SERVICE <db>.<schema>.<service> TO ROLE DEMO_PORTAL_ROLE;
+-- Or grant broadly if preferred:
+--   GRANT MONITOR ON ALL SERVICES IN ACCOUNT TO ROLE DEMO_PORTAL_ROLE;
 
 -- Secret access (granted after secret creation in setup.sh)
 -- GRANT READ ON SECRET __DATABASE__.__SCHEMA__.PORTAL_PRIVATE_KEY_SECRET TO ROLE DEMO_PORTAL_ROLE;
