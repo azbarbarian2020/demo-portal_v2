@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS __DATABASE__.__SCHEMA__.DEMOS (
   description VARCHAR(5000),
   short_description VARCHAR(1000),
   thumbnail_stage_path VARCHAR(1000),
-  entry_url VARCHAR(2000) NOT NULL,
+  entry_url VARCHAR(2000),
   demo_type VARCHAR(50) DEFAULT 'SPCS',
   topics ARRAY,
   capabilities ARRAY,
